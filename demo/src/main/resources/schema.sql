@@ -1,12 +1,12 @@
 CREATE TABLE IF NOT EXISTS franquicia(
     id INT AUTO_INCREMENT,
-    name VARCHAR(100) NOT NULL,
+    name VARCHAR(100) NOT NULL UNIQUE,
     PRIMARY KEY (id)
 );
 
 CREATE TABLE IF NOT EXISTS sucursal(
     id INT AUTO_INCREMENT,
-    name VARCHAR(100) NOT NULL,
+    name VARCHAR(100) NOT NULL UNIQUE,
     franquicia_id INT,
     PRIMARY KEY (id),
     CONSTRAINT fk_sucursal_franquicia
@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS sucursal(
 
 CREATE TABLE IF NOT EXISTS producto(
     id INT AUTO_INCREMENT,
-    name VARCHAR(100) NOT NULL,
+    name VARCHAR(100) NOT NULL UNIQUE,
     stock INT,
     sucursal_id INT,
     PRIMARY KEY (id),
