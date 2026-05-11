@@ -1,7 +1,7 @@
 package com.example.demo.repository;
 
 import com.example.demo.model.Producto;
-import com.example.demo.model.ProductoStockFranquisia;
+import com.example.demo.model.ProductoStockFranquicia;
 import org.springframework.data.r2dbc.repository.Query;
 import org.springframework.data.repository.reactive.ReactiveCrudRepository;
 import org.springframework.stereotype.Repository;
@@ -18,5 +18,5 @@ public interface ProductoRepository extends ReactiveCrudRepository<Producto, Int
             "AND p.stock = (SELECT MAX(p2.stock) " +
                             "FROM producto p2 " +
                             "WHERE p2.sucursal_id = s.id) ")
-    Flux<ProductoStockFranquisia> findProductoMayorStockPorFranquicia(Integer franquiciaId);
+    Flux<ProductoStockFranquicia> findProductoMayorStockPorFranquicia(Integer franquiciaId);
 }

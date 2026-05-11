@@ -1,7 +1,7 @@
 package com.example.demo.controller;
 
 import com.example.demo.model.Franquicia;
-import com.example.demo.model.ProductoStockFranquisia;
+import com.example.demo.model.ProductoStockFranquicia;
 import com.example.demo.service.FranquiciaService;
 import com.example.demo.service.ProductoService;
 import org.springframework.web.bind.annotation.*;
@@ -31,7 +31,7 @@ public class FranquiciaController {
     }
 
     @GetMapping("/{franquiciaId}/productos-mayor-stock")
-    public Flux<ProductoStockFranquisia > obtenerProductosMayorStock(@PathVariable Integer franquiciaId) {
+    public Flux<ProductoStockFranquicia> obtenerProductosMayorStock(@PathVariable Integer franquiciaId) {
         return productoService.obtenerProductoMayorStock(franquiciaId);
     }
 }

@@ -1,9 +1,11 @@
 package com.example.demo.service;
 
 import com.example.demo.model.Producto;
-import com.example.demo.model.ProductoStockFranquisia;
+import com.example.demo.model.ProductoStockFranquicia;
 import com.example.demo.repository.ProductoRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
@@ -37,10 +39,12 @@ public class ProductoService {
     }
 
     public Mono<Void> eliminarProducto(Integer id) {
-        return productoRepository.deleteById(id);
+        return productoRepository.findById(id)
+                .switchIfEmpty(Mono.error(new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado")))
+                .flatMap(productoRepository::delete);
     }
 
-    public Flux<ProductoStockFranquisia> obtenerProductoMayorStock(Integer franquiciaId) {
+    public Flux<ProductoStockFranquicia> obtenerProductoMayorStock(Integer franquiciaId) {
         return productoRepository.findProductoMayorStockPorFranquicia(franquiciaId);
     }
 }
